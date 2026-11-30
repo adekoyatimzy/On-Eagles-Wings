@@ -620,6 +620,27 @@ body {
     margin: 5vh 0;
 }
 
+.copy-btn {
+    background-color: #0A2540;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-left: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.copy-btn:hover {
+    background-color: #163a5f;
+}
+
+.copy-btn.copied {
+    background-color: #16a34a; /* Turns green briefly when copied */
+}
+
 @media screen and (max-width: 600px) and (orientation: portrait) {
     .Contentarea, 
     #homepage.Contentarea, 
