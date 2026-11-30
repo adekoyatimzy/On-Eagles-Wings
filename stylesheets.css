@@ -638,7 +638,7 @@ body {
 }
 
 .copy-btn.copied {
-    background-color: #16a34a; /* Turns green briefly when copied */
+    background-color: #16a34a;
 }
 
 @media screen and (max-width: 600px) and (orientation: portrait) {
