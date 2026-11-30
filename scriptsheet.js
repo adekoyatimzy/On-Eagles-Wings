@@ -43,13 +43,38 @@ document.getElementById('contactform').addEventListener('submit', function(e) {
 });
 
 function copyText(id, btn) {
-  var text = document.getElementById(id).innerText;
-  navigator.clipboard.writeText(text).then(function() {
+  var text = document.getElementById(id).innerText.trim();
+
+  function showCopied() {
     btn.innerText = "Copied!";
     btn.classList.add("copied");
     setTimeout(function() {
       btn.innerText = "Copy";
       btn.classList.remove("copied");
     }, 2000);
-  });
+  }
+
+  function fallbackCopy() {
+    var tempInput = document.createElement("textarea");
+    tempInput.value = text;
+    tempInput.style.position = "fixed";
+    tempInput.style.opacity = "0";
+    document.body.appendChild(tempInput);
+    tempInput.focus();
+    tempInput.select();
+    try {
+      document.execCommand("copy");
+      showCopied();
+    } catch (err) {
+      alert("Please copy manually: " + text);
+    }
+    document.body.removeChild(tempInput);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(showCopied).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
 }
+
