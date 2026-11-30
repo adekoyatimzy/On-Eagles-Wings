@@ -611,6 +611,15 @@ body {
     margin-bottom: 0 !important;
 }
 
+.Departments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    margin: 5vh 0;
+}
+
 @media screen and (max-width: 600px) and (orientation: portrait) {
     .Contentarea, 
     #homepage.Contentarea, 
@@ -720,7 +729,8 @@ body {
         line-height: 1.5;
     }    
 
-      .gallery-grid {
+      .gallery-grid,
+      .Departments {
         flex-direction: column !important; 
         align-items: center;
         gap: 25px;
