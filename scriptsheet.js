@@ -41,3 +41,15 @@ document.getElementById('contactform').addEventListener('submit', function(e) {
     btn.innerText = 'Send Message';
   });
 });
+
+function copyText(id, btn) {
+  var text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.innerText = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(function() {
+      btn.innerText = "Copy";
+      btn.classList.remove("copied");
+    }, 2000);
+  });
+}
